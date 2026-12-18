@@ -1,0 +1,28 @@
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-box {
+  position: relative;
+  height: 280px;
+}
+
+.tx-note-cell {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.budget-item-overall {
+  border-left: 4px solid #0d6efd !important;
+}
+
+@media (max-width: 576px) {
+  .chart-box {
+    height: 230px;
+  }
+  .tx-note-cell {
+    max-width: 140px;
+  }
+}

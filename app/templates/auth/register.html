@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Sign Up | Personal Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center py-4">
+  <div class="card auth-card w-100 p-4 bg-white">
+    <h1 class="h4 fw-bold mb-1 text-center">Create your account</h1>
+    <p class="text-muted small text-center mb-4">Default income and expense categories are ready on signup.</p>
+
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3">
+        <label for="username" class="form-label small fw-semibold">Username</label>
+        <input type="text" class="form-control" id="username" name="username"
+               value="{{ request.form.get('username', '') }}"
+               pattern="[A-Za-z0-9_]{3,64}" minlength="3" maxlength="64" required autofocus>
+        <div class="form-text">3-64 characters: letters, numbers, or underscores.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label small fw-semibold">Email</label>
+        <input type="email" class="form-control" id="email" name="email"
+               value="{{ request.form.get('email', '') }}" maxlength="120" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label small fw-semibold">Password</label>
+        <input type="password" class="form-control" id="password" name="password"
+               minlength="8" maxlength="128" required>
+        <div class="form-text">Minimum 8 characters.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 fw-semibold">Create Account</button>
+    </form>
+
+    <p class="text-center small text-muted mt-3 mb-0">
+      Already registered? <a href="{{ url_for('auth.login') }}">Login</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
